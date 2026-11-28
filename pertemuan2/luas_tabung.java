@@ -4,7 +4,7 @@ class Tabung {
     private double jariJari;
     private double tinggi;
 
-    public Tabung(double jariJari, double tinggi); {
+    public tabung(double jariJari, double tinggi) {
         this.jariJari = jariJari;
         this.tinggi = tinggi;
     }
@@ -24,7 +24,7 @@ public class luas_tabung {
         System.out.print("Masukkan tinggi: ");
         double tinggi = input.nextDouble();
 
-        Tabung tabung = new Tabung(jariJari, tinggi);
+        Tabung tabung = new tabung(jariJari, tinggi);
 
         System.out.println("Hasil tabung:");
         System.out.println("luas permukaan tabungnya adalah:" + tabung.hitungLuas());
