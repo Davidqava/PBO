@@ -1,4 +1,4 @@
-package pertemuan9;
+package pertemuan09;
 
 // Child Class 1
 public class Member extends Pelanggan {

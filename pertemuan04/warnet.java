@@ -2,7 +2,7 @@
 //week 3: switch, if else
 //week 4: method, parameter, return value
 
-package pertemuan4;
+package pertemuan04;
 
 import java.util.Scanner;
 

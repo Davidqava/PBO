@@ -1,5 +1,5 @@
 
-package pertemuan9;
+package pertemuan09;
 
 import java.util.Scanner;
 

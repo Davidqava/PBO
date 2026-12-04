@@ -1,4 +1,4 @@
-package pertemuan9;
+package pertemuan09;
 
 // Hierarchical Inheritance: Child kedua
 public class NonMember extends Pelanggan {
