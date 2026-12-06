@@ -1,13 +1,75 @@
-package pertemuan10;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
+    static Scanner input = new Scanner(System.in);
+    static ArrayList<Hewan> daftarHewan = new ArrayList<>();
 
-    // Polymorphism: parameter bertipe Hewan, objek aslinya subclass kategori apa saja
-    static void tampilkanKategori(String judul, Hewan[] kelompok) {
-        System.out.println("\n############ " + judul + " ############");
-        for (Hewan h : kelompok) {
+    // ===== Method bantu untuk membaca input =====
+    static int bacaAngka(String pesan) {
+        while (true) {
+            System.out.print(pesan);
+            try {
+                int n = Integer.parseInt(input.nextLine().trim());
+                if (n >= 0) {
+                    return n;
+                }
+            } catch (NumberFormatException e) {
+                // abaikan, minta input lagi
+            }
+            System.out.println("   Input harus berupa angka bulat (0 atau lebih).");
+        }
+    }
+
+    static String bacaTeks(String pesan) {
+        while (true) {
+            System.out.print(pesan);
+            String teks = input.nextLine().trim();
+            if (!teks.isEmpty()) {
+                return teks;
+            }
+            System.out.println("   Input tidak boleh kosong.");
+        }
+    }
+
+    // Huruf pertama besar, sisanya kecil (sapi -> Sapi, LUMBA-LUMBA -> Lumba-lumba)
+    static String rapikan(String teks) {
+        return teks.substring(0, 1).toUpperCase() + teks.substring(1).toLowerCase();
+    }
+
+    // ===== Membuat hewan sesuai kategori yang dipilih =====
+    static Hewan buatHewan(int kategori) {
+        System.out.println();
+        switch (kategori) {
+            case 1: HewanBerjalan.tampilkanContoh(); break;
+            case 2: HewanBerenang.tampilkanContoh(); break;
+            default: HewanTerbang.tampilkanContoh(); break;
+        }
+
+        String nama = bacaTeks("Nama hewan   : ");
+        int umur = bacaAngka("Umur (tahun) : ");
+        String jenis = rapikan(bacaTeks("Jenis hewan  : "));
+
+        // Polymorphism: semua disimpan sebagai tipe Hewan
+        Hewan h;
+        switch (kategori) {
+            case 1:  h = new HewanBerjalan(nama, umur, jenis); break;
+            case 2:  h = new HewanBerenang(nama, umur, jenis); break;
+            default: h = new HewanTerbang(nama, umur, jenis); break;
+        }
+        return h;
+    }
+
+    // ===== Menampilkan semua hewan (runtime polymorphism) =====
+    static void tampilkanSemua() {
+        if (daftarHewan.isEmpty()) {
+            System.out.println("\nBelum ada hewan yang diinput.");
+            return;
+        }
+        System.out.println("\n############ DAFTAR HEWAN ############");
+        for (Hewan h : daftarHewan) {
             h.kebiasaan();      // cara gerak, alat gerak, habitat
-            h.bergerak();       // runtime polymorphism
+            h.bergerak();       // method sama, perilaku beda
             h.suara();
             h.makan();
             System.out.println("--- Info ---");
@@ -17,46 +79,57 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println("===== POLYMORPHISM: BERJALAN, BERENANG, TERBANG =====\n");
-        HewanBerjalan.tampilkanContoh();
-        HewanBerenang.tampilkanContoh();
-        HewanTerbang.tampilkanContoh();
+        System.out.println("===== POLYMORPHISM: BERJALAN, BERENANG, TERBANG =====");
 
-        // Jenis hewan cukup ditulis namanya, habitat & data lain sudah ada di dalam kategori
-        Hewan[] berjalan = {
-            new HewanBerjalan("Bessie", 4, "Sapi"),
-            new HewanBerjalan("Gembul", 2, "Kambing"),
-            new HewanBerjalan("Sumba", 6, "Kuda"),
-            new HewanBerjalan("Jago", 1, "Ayam")
-        };
+        int pilihan;
+        do {
+            System.out.println("\n========== MENU ==========");
+            System.out.println("1. Tambah hewan BERJALAN");
+            System.out.println("2. Tambah hewan BERENANG");
+            System.out.println("3. Tambah hewan TERBANG");
+            System.out.println("4. Tampilkan semua hewan");
+            System.out.println("5. Ubah habitat hewan");
+            System.out.println("0. Keluar");
+            pilihan = bacaAngka("Pilih menu: ");
 
-        Hewan[] berenang = {
-            new HewanBerenang("Jaws", 10, "Hiu"),
-            new HewanBerenang("Flipper", 5, "Lumba-lumba"),
-            new HewanBerenang("Moby", 30, "Paus")
-        };
+            switch (pilihan) {
+                case 1:
+                case 2:
+                case 3:
+                    daftarHewan.add(buatHewan(pilihan));
+                    System.out.println("Hewan berhasil ditambahkan.");
+                    break;
+                case 4:
+                    tampilkanSemua();
+                    break;
+                case 5:
+                    if (daftarHewan.isEmpty()) {
+                        System.out.println("\nBelum ada hewan yang diinput.");
+                    } else {
+                        System.out.println();
+                        for (int i = 0; i < daftarHewan.size(); i++) {
+                            Hewan h = daftarHewan.get(i);
+                            System.out.println((i + 1) + ". " + h.getNama() + " (" + h.jenis + ")"
+                                    + " - habitat: " + h.getHabitat());
+                        }
+                        int no = bacaAngka("Nomor hewan: ");
+                        if (no >= 1 && no <= daftarHewan.size()) {
+                            // habitat private -> diubah lewat setter
+                            daftarHewan.get(no - 1).setHabitat(bacaTeks("Habitat baru : "));
+                            System.out.println("Habitat berhasil diubah.");
+                        } else {
+                            System.out.println("Nomor tidak valid.");
+                        }
+                    }
+                    break;
+                case 0:
+                    System.out.println("Program selesai.");
+                    break;
+                default:
+                    System.out.println("Menu tidak tersedia.");
+            }
+        } while (pilihan != 0);
 
-        Hewan[] terbang = {
-            new HewanTerbang("Rajawali", 5, "Elang"),
-            new HewanTerbang("Dara", 2, "Merpati"),
-            new HewanTerbang("Batty", 1, "Kelelawar")
-        };
-
-        tampilkanKategori("HEWAN BERJALAN (alat gerak: kaki)", berjalan);
-        tampilkanKategori("HEWAN BERENANG (alat gerak: sirip)", berenang);
-        tampilkanKategori("HEWAN TERBANG (alat gerak: sayap)", terbang);
-
-        // Akses atribut private lewat getter/setter
-        HewanBerjalan s = new HewanBerjalan("Moo", 3, "Sapi");
-        s.setNama("Moo Kecil");
-        s.setHabitat("kandang dan kebun rumput");
-        System.out.println("\n" + s.jenis + " bernama " + s.getNama()
-                + ", habitat: " + s.getHabitat());
-
-        // Downcasting: akses method khusus subclass
-        Hewan x = new HewanTerbang("Garuda", 4, "Elang");
-        if (x instanceof HewanTerbang) {
-            ((HewanTerbang) x).terbang();
-        }
+        input.close();
     }
 }

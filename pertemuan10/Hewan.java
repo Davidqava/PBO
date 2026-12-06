@@ -1,4 +1,5 @@
-package pertemuan10;
+
+
 public class Hewan {
     private String nama;           
     private String habitat;         

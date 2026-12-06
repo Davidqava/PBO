@@ -1,4 +1,4 @@
-package pertemuan10;
+
 
 // KATEGORI 3: hewan yang TERBANG (alat gerak: sayap)
 public class HewanTerbang extends Hewan {

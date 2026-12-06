@@ -1,4 +1,4 @@
-package pertemuan10;
+
 
 // KATEGORI 2: hewan yang BERENANG (alat gerak: sirip)
 public class HewanBerenang extends Hewan {

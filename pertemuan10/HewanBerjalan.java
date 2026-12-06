@@ -1,4 +1,4 @@
-package pertemuan10;
+
 
 public class HewanBerjalan extends Hewan {
     private static final String[][] CONTOH = {
